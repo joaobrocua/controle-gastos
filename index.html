@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Gastos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>Controle de Gastos</h1>
+    <p>Organize entradas e saídas e acompanhe seu saldo</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="summary-row">
+    <div class="summary-box">
+      <span class="summary-label">Entradas</span>
+      <span class="summary-value value-in" id="total-entradas">R$ 0,00</span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label">Saídas</span>
+      <span class="summary-value value-out" id="total-saidas">R$ 0,00</span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label">Saldo</span>
+      <span class="summary-value" id="total-saldo">R$ 0,00</span>
+    </div>
+  </section>
+
+  <section class="card form-card">
+    <form id="gasto-form">
+      <div class="form-fields">
+        <div class="field">
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" placeholder="Ex.: Salário, Mercado..." required>
+        </div>
+
+        <div class="field">
+          <label for="valor">Valor (R$)</label>
+          <input type="number" id="valor" min="0" step="0.01" placeholder="0,00" required>
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="salario">Salário</option>
+            <option value="freelance">Freelance</option>
+            <option value="alimentacao">Alimentação</option>
+            <option value="transporte">Transporte</option>
+            <option value="moradia">Moradia</option>
+            <option value="lazer">Lazer</option>
+            <option value="saude">Saúde</option>
+            <option value="educacao">Educação</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="data">Data</label>
+          <input type="date" id="data" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div class="field tipo-field">
+          <label>Tipo</label>
+          <div class="tipo-toggle">
+            <label class="tipo-option">
+              <input type="radio" name="tipo" value="entrada">
+              <span>Entrada</span>
+            </label>
+            <label class="tipo-option">
+              <input type="radio" name="tipo" value="saida" checked>
+              <span>Saída</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Incluir</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card list-card">
+    <div class="list-header">
+      <h2>Lançamentos</h2>
+      <select id="filtro-categoria" class="filtro">
+        <option value="todas">Todas as categorias</option>
+        <option value="salario">Salário</option>
+        <option value="freelance">Freelance</option>
+        <option value="alimentacao">Alimentação</option>
+        <option value="transporte">Transporte</option>
+        <option value="moradia">Moradia</option>
+        <option value="lazer">Lazer</option>
+        <option value="saude">Saúde</option>
+        <option value="educacao">Educação</option>
+        <option value="outros">Outros</option>
+      </select>
+    </div>
+
+    <div class="table-head">
+      <span>Descrição</span>
+      <span>Valor</span>
+      <span>Categoria</span>
+      <span class="col-tipo">Tipo</span>
+      <span class="col-acao"></span>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      Nenhum lançamento cadastrado ainda. Use o formulário acima para começar.
+    </div>
+
+    <div id="gasto-list" class="gasto-list"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Todos os dados ficam salvos apenas no seu navegador (localStorage).</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
