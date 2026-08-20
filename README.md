@@ -11,7 +11,7 @@ Mini-projeto em HTML/CSS/JS puro para organizar entradas e saídas financeiras p
 
 ## Como rodar
 
-Não precisa de instalação — é só abrir o arquivo `index.html` no navegador.
+Abrir o arquivo `index.html` no navegador.
 
 ## Tecnologias
 
@@ -19,6 +19,3 @@ Não precisa de instalação — é só abrir o arquivo `index.html` no navegado
 - CSS3
 - JavaScript puro (sem frameworks ou bibliotecas)
 
-## Versão em React
-
-Também existe uma versão deste mesmo projeto construída com React: [controle-gastos-react](../controle-gastos-react).
